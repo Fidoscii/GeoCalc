@@ -1455,3 +1455,24 @@ h2 {
   .survey-plot-status { text-align: left; }
   #survey-svg { min-height: 170px; }
 }
+
+/* Helmert transformation: visible, theme-aware source/target vectors and points. */
+#transform-svg .plot-correspondence { fill: none; stroke: var(--plot-path); stroke-width: 1.7; stroke-dasharray: 5 4; opacity: .82; }
+#transform-svg .plot-reference-arrowhead { fill: var(--plot-path); }
+#transform-svg .plot-new-point-path { fill: none; stroke: var(--plot-new); stroke-width: 2.3; stroke-linecap: round; }
+#transform-svg .plot-new-arrowhead { fill: var(--plot-new); }
+#transform-svg .plot-source-point { fill: var(--plot-source); stroke: var(--plot-background); stroke-width: 1.5; }
+#transform-svg .plot-target-point { fill: var(--plot-target); stroke: var(--plot-background); stroke-width: 1.5; }
+#transform-svg .plot-moving-point { fill: none; stroke: var(--plot-source); stroke-width: 1.5; }
+#transform-svg .plot-new-source { fill: var(--plot-background); stroke: var(--plot-new); stroke-width: 2; }
+#transform-svg .plot-new-current { fill: var(--plot-new); stroke: var(--plot-background); stroke-width: 1.5; }
+#transform-svg .plot-label { font-size: 11px; paint-order: stroke; stroke: var(--plot-background); stroke-width: 3px; stroke-linejoin: round; }
+#transform-svg .plot-source-label { fill: var(--plot-source); }
+#transform-svg .plot-target-label { fill: var(--plot-target); }
+#transform-svg .plot-new-label { fill: var(--plot-new); }
+#transform-svg .plot-tick { fill: var(--plot-label); font-size: 9px; }
+#transform-svg .plot-axis-label { fill: var(--plot-label); font-size: 11px; }
+#transform-svg .plot-scale-label { fill: var(--plot-label); font-size: 10px; }
+#transformation-tool .plot-legend .legend-source { background: var(--plot-source); }
+#transformation-tool .plot-legend .legend-target { background: var(--plot-target); }
+#transformation-tool .plot-legend .legend-new { background: var(--plot-new); }

@@ -663,11 +663,27 @@
       const y = 45 + index * 78;
       return `<line class="plot-grid-line" x1="42" y1="${y}" x2="758" y2="${y}"/>`;
     }).join('');
+    // Display the actual Cartesian axes only when zero is in the visible range.
+    // The viewport may be centred on non-zero coordinates; its centre is not the origin.
+    const originX = plotX(0);
+    const originY = plotY(0);
+    const axes = [
+      originY >= 32 && originY <= 448 ? `<line class="plot-axis" x1="42" y1="${originY}" x2="758" y2="${originY}"/>` : '',
+      originX >= 42 && originX <= 758 ? `<line class="plot-axis" x1="${originX}" y1="32" x2="${originX}" y2="448"/>` : ''
+    ].join('');
+    const xTicks = Array.from({ length: 9 }, (_, index) => {
+      const x = 60 + index * 85;
+      return `<text class="plot-tick" x="${x}" y="466" text-anchor="middle">${fmt(centerX + (x - 400) / scale, 2)}</text>`;
+    }).join('');
+    const yTicks = Array.from({ length: 6 }, (_, index) => {
+      const y = 45 + index * 78;
+      return `<text class="plot-tick" x="38" y="${y + 3}" text-anchor="end">${fmt(centerY + (240 - y) / scale, 2)}</text>`;
+    }).join('');
     const stage = Math.min(3, transformationAnimation.progress);
     const referenceLines = result.refs.map((point) => {
       const current = currentPointAtStage({ x: point.sourceX, y: point.sourceY }, result.params, stage);
       return `
-        <line class="plot-correspondence" x1="${plotX(point.sourceX)}" y1="${plotY(point.sourceY)}" x2="${plotX(point.targetX)}" y2="${plotY(point.targetY)}"/>
+        <line class="plot-correspondence" ${Math.hypot(point.targetX - point.sourceX, point.targetY - point.sourceY) * scale > 16 ? 'marker-end="url(#transform-reference-arrow)"' : ''} x1="${plotX(point.sourceX)}" y1="${plotY(point.sourceY)}" x2="${plotX(point.targetX)}" y2="${plotY(point.targetY)}"/>
         <circle class="plot-source-point" cx="${plotX(point.sourceX)}" cy="${plotY(point.sourceY)}" r="5"/>
         <circle class="plot-target-point" cx="${plotX(point.targetX)}" cy="${plotY(point.targetY)}" r="5"/>
         <circle class="plot-moving-point" cx="${plotX(current.x)}" cy="${plotY(current.y)}" r="3"/>
@@ -676,15 +692,22 @@
     }).join('');
     const current = currentPointAtStage(result.point, result.params, stage);
     svg.innerHTML = `
-      ${verticalGrid}${horizontalGrid}
-      <path class="plot-axis" d="M42 240H758M400 32V448"/>
-      <text class="plot-axis-label" x="750" y="232">X</text><text class="plot-axis-label" x="408" y="43">Y</text>
+      <defs>
+        <marker id="transform-reference-arrow" viewBox="0 0 10 10" refX="14" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto" overflow="visible">
+          <path class="plot-reference-arrowhead" d="M0 0 L10 5 L0 10 Z"/>
+        </marker>
+        <marker id="transform-new-arrow" viewBox="0 0 10 10" refX="17" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto" overflow="visible">
+          <path class="plot-new-arrowhead" d="M0 0 L10 5 L0 10 Z"/>
+        </marker>
+      </defs>
+      ${verticalGrid}${horizontalGrid}${axes}${xTicks}${yTicks}
+      <text class="plot-axis-label" x="774" y="466">X</text><text class="plot-axis-label" x="38" y="22">Y</text>
       ${referenceLines}
-      <line class="plot-new-point-path" x1="${plotX(result.point.x)}" y1="${plotY(result.point.y)}" x2="${plotX(current.x)}" y2="${plotY(current.y)}"/>
+      <line class="plot-new-point-path" ${Math.hypot(current.x - result.point.x, current.y - result.point.y) * scale > 16 ? 'marker-end="url(#transform-new-arrow)"' : ''} x1="${plotX(result.point.x)}" y1="${plotY(result.point.y)}" x2="${plotX(current.x)}" y2="${plotY(current.y)}"/>
       <circle class="plot-new-source" cx="${plotX(result.point.x)}" cy="${plotY(result.point.y)}" r="6"/>
       <circle class="plot-new-current" cx="${plotX(current.x)}" cy="${plotY(current.y)}" r="6"/>
       <text class="plot-label plot-new-label" x="${plotX(current.x) + 8}" y="${plotY(current.y) - 9}">${escapeHTML(result.pointName)}</text>
-      <text class="plot-scale-label" x="54" y="432">${t('auto-plot-scale')} · ${fmt(1 / scale, 4)} / unit</text>`;
+      <text class="plot-scale-label" x="54" y="16">${t('auto-plot-scale')} · ${fmt(1 / scale, 4)} / unit</text>`;
   }
 
   function calculateTransform() {
