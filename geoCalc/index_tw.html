@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF6EF">
+  <meta name="description" content="GeoCalc is a bilingual geomatics engineering calculator project by Firdevs.">
+  <link rel="icon" type="image/svg+xml" href="./images/geocalc-mark.svg">
+  <title>GeoCalc | Geomatics Engineering Tools</title>
+  <script src="./theme-init.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./calculations/surveying.js" defer></script>
+  <script src="./calculations/matrix.js" defer></script>
+  <script src="./calculations/helmert.js" defer></script>
+  <script src="./calculations/trigonometry.js" defer></script>
+  <script src="./animations/surveying.js" defer></script>
+  <script src="./animations/matrix.js" defer></script>
+  <script src="./animations/coordinate-transformation.js" defer></script>
+  <script src="./animations/unit-circle.js" defer></script>
+  <script src="./translations.js" defer></script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#home" aria-label="GeoCalc home">
+        <img class="brand-mark brand-logo" src="./images/geocalc-mark.svg" alt="">
+        <span class="brand-name">Geo<span>Calc</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation" data-i18n-aria="aria-main-navigation">
+        <a class="nav-link active" href="#home" data-i18n="nav-home">Home</a>
+        <a class="nav-link" href="#about" data-i18n="nav-about">About Me</a>
+        <a class="nav-link" href="#calculators" data-i18n="nav-calculators">Engineering Calculators</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-cta" href="#calculators"><span data-i18n="explore-tools">Explore tools</span><span aria-hidden="true">↗</span></a>
+        <div class="language-switch" role="group" aria-label="Language" data-i18n-aria="aria-language">
+          <button type="button" class="language-option" data-language="tr" aria-label="Türkçe">TR</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" class="language-option is-active" data-language="en" aria-label="English">EN</button>
+        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" data-i18n-aria="aria-switch-dark" aria-pressed="false" title="Switch theme" data-i18n-title="title-theme">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.8 4.8l1.4 1.4m11.6 11.6 1.4 1.4M2.5 12h2m15 0h2M4.8 19.2l1.4-1.4M17.8 6.2l1.4-1.4"/></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 15.2A8.1 8.1 0 0 1 8.8 4.5 8.4 8.4 0 1 0 19.5 15.2Z"/><path d="m16.8 4.1.3 1.2 1.2.3-1.2.3-.3 1.2-.3-1.2-1.2-.3 1.2-.3.3-1.2Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-grid" id="home" aria-labelledby="hero-title">
+      <div class="hero-content container">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span><span data-i18n="hero-eyebrow">A geomatics student toolkit</span></p>
+          <h1 id="hero-title"><span class="hero-title-line" data-i18n="hero-title-one">Measure the world.</span><br><span class="hero-title-accent" data-i18n="hero-title-two">Understand the numbers.</span></h1>
+          <p class="hero-description" data-i18n="hero-description">Practical tools for surveying, matrix operations, coordinate transformations, and trigonometry.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#calculators"><span data-i18n="hero-explore">Explore calculators</span><span aria-hidden="true">→</span></a><a class="text-link" href="#about"><span data-i18n="hero-meet">Meet the student</span><span aria-hidden="true">↓</span></a></div>
+          <div class="hero-note"><span class="note-rule"></span><p data-i18n="hero-note">Built for learning geomatics, one calculation at a time.</p></div>
+        </div>
+        <div class="survey-visual" aria-label="Decorative topographic map and coordinate illustration" data-i18n-aria="aria-map-art" role="img">
+          <div class="map-grid"></div>
+          <svg class="contour-map" viewBox="0 0 680 500" fill="none" aria-hidden="true">
+            <path d="M-42 103C31 47 73 46 123 78c46 29 65 74 119 79 57 5 78-46 130-42 61 5 67 85 128 91 54 5 75-46 127-34 30 7 55 31 85 52"/><path d="M-38 126C35 71 75 69 116 96c42 28 61 74 122 83 68 10 84-42 135-37 56 5 72 81 124 94 59 15 81-42 130-29 30 8 56 34 81 54"/><path d="M-34 151C34 98 75 94 109 116c39 25 57 75 127 89 79 16 92-38 143-31 51 7 74 78 120 96 64 25 87-39 133-22 29 11 54 37 76 57"/><path d="M-28 180C36 129 76 123 102 141c35 24 54 77 133 97 88 22 99-33 149-24 48 9 76 75 116 99 66 39 95-36 137-14 26 14 50 38 70 61"/><path d="M-18 211C40 164 78 155 96 170c32 25 52 82 139 108 95 29 108-26 155-14 44 11 76 73 111 103 66 55 100-29 139 1 21 16 43 40 60 63"/><path d="M-4 245C48 204 80 192 91 203c26 25 49 86 142 119 100 35 117-17 159-4 41 12 77 71 107 107 58 67 104-18 138 18 17 18 36 42 49 65"/><path d="M10 282C54 247 83 231 88 239c20 27 47 92 144 133 102 43 125-7 162 7 38 14 77 71 104 111 45 68 105-8 134 33 13 19 28 43 38 65"/><path d="M31 321C68 292 88 273 91 279c14 27 45 95 143 145 101 51 133 4 166 20 34 16 76 72 101 115 32 56 100-1 124 43"/><path d="M57 365c29-22 47-40 53-34 11 12 43 86 138 139 101 57 139 18 168 36 31 20 77 76 101 120"/><path d="M92 411c21-16 42-35 51-27 15 14 46 78 131 132 96 61 143 34 170 53 28 20 71 72 93 115"/><path class="contour-highlight" d="M233-30c-2 63 8 94 48 116 36 20 94 27 108 71 15 48-15 78-1 118 14 42 60 56 74 103 13 45-5 81 12 122"/><path d="M264-21c2 55 14 83 49 101 40 21 94 31 111 77 18 48-9 79 7 119 17 44 63 61 78 106 14 43 1 78 20 116"/><path d="M294-7c8 44 20 69 51 87 43 24 94 37 113 84 20 49-2 81 16 121 20 45 66 65 82 108 16 43 7 78 28 111"/><path d="M322 10c13 35 26 57 53 75 45 29 94 43 114 91 21 49 5 81 25 121 22 45 68 67 85 108 19 45 14 80 37 106"/>
+          </svg>
+          <div class="map-crosshair" aria-hidden="true"><span></span><i></i></div>
+          <div class="coordinate-label coordinate-top">41° 06′ 12.4″ N</div><div class="coordinate-label coordinate-bottom">29° 01′ 18.8″ E</div>
+          <div class="map-caption"><span class="caption-marker"></span><span data-i18n="map-caption">FIELD NOTES · ISTANBUL</span></div>
+          <div class="coordinate-chip"><span class="chip-icon">⌖</span><span><small data-i18n="reference-point">REFERENCE POINT</small><b>41.1040° N&nbsp; 29.0219° E</b></span></div>
+        </div>
+      </div>
+      <div class="hero-bottom container" aria-hidden="true"><span data-i18n="hero-footer-left">GEOMATICS ENGINEERING</span><span class="hero-bottom-line"></span><span>41° 06′ N&nbsp; / &nbsp;29° 01′ E</span></div>
+    </section>
+
+    <section class="about-section section-grid" id="about" aria-labelledby="about-title">
+      <div class="container about-layout">
+        <div class="section-heading"><p class="eyebrow" data-i18n="about-eyebrow">The person behind the project</p><h2 id="about-title" data-i18n="about-title">About Me</h2></div>
+        <article class="profile-card">
+          <div class="profile-orbit" aria-hidden="true"><span></span><i></i></div>
+          <div class="profile-topline"><span data-i18n="profile-label">STUDENT / MAKER</span><span>ITU · GEO 101E</span></div>
+          <div class="profile-main"><p class="profile-intro" data-i18n="profile-intro">Geomatics, with a creative lens.</p><h3>Firdevs<span>.</span></h3><p class="profile-degree"><span data-i18n="profile-studies">Studying</span> <strong>Istanbul Technical University</strong><br><span data-i18n="profile-department">Geomatics Engineering</span></p></div>
+          <div class="profile-bottom"><div><span class="profile-caption" data-i18n="interests-label">AREAS I LIKE TO EXPLORE</span><ul class="interest-list"><li data-i18n="interest-geomatics">Geomatics</li><li data-i18n="interest-ai">Artificial Intelligence</li><li data-i18n="interest-math">Mathematics</li><li data-i18n="interest-game">Game Development</li><li data-i18n="interest-design">Digital Design and Technology</li></ul></div><div class="profile-purpose"><span class="profile-caption" data-i18n="project-purpose-label">WHY GEOCALC</span><p data-i18n="project-purpose">I am turning GEO 101E ideas into clear, hands-on tools that make surveying and mathematical concepts easier to explore.</p></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="calculators-section section-grid" id="calculators" aria-labelledby="calculators-title">
+      <div class="container">
+        <div class="calculators-heading"><div class="section-heading"><p class="eyebrow" data-i18n="calculators-eyebrow">Tools for the field and classroom</p><h2 id="calculators-title" data-i18n="calculators-title">Engineering Calculators</h2></div><p class="section-intro" data-i18n="calculators-intro">Four interactive tools for everyday geomatics calculations and classroom exercises.</p></div>
+        <div class="calculator-grid">
+          <article class="calculator-card calculator-link-card"><div class="card-topline"><span class="card-number">01 / <span data-i18n="survey-short">SURVEYING</span></span><span class="card-arrow" aria-hidden="true">↗</span></div><div class="card-icon icon-survey" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M10 38h28M15 38l5-22h8l5 22M17.5 27h13M20 16l4-7 4 7M24 9V5M20 22h8"/><circle cx="24" cy="22" r="3"/></svg></div><h3 data-i18n="survey-title">Fundamental Surveying Calculator</h3><p data-i18n="survey-card-description">Coordinates, horizontal distance, and quadrant-safe azimuth.</p><div class="card-footer"><a href="#surveying-tool"><span data-i18n="open-calculator">Open calculator</span><span aria-hidden="true">→</span></a><span class="card-footer-mark">GEO / 01</span></div></article>
+          <article class="calculator-card calculator-link-card"><div class="card-topline"><span class="card-number">02 / <span data-i18n="matrix-short">LINEAR ALGEBRA</span></span><span class="card-arrow" aria-hidden="true">↗</span></div><div class="card-icon icon-matrix" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M17 12h-4v24h4M31 12h4v24h-4M22 19h4M22 25h4M22 31h4"/><circle cx="13" cy="12" r="1" fill="currentColor"/><circle cx="35" cy="36" r="1" fill="currentColor"/></svg></div><h3 data-i18n="matrix-title">Matrix Calculator</h3><p data-i18n="matrix-card-description">Build, multiply, and follow each matrix product step.</p><div class="card-footer"><a href="#matrix-tool"><span data-i18n="open-calculator">Open calculator</span><span aria-hidden="true">→</span></a><span class="card-footer-mark">GEO / 02</span></div></article>
+          <article class="calculator-card calculator-link-card"><div class="card-topline"><span class="card-number">03 / <span data-i18n="coordinates-short">COORDINATES</span></span><span class="card-arrow" aria-hidden="true">↗</span></div><div class="card-icon icon-transform" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M8 37h32M11 40V8M15 32l8-8 6 4 10-13M31 15h8v8M18 15l6-6 6 6"/><circle cx="15" cy="32" r="2"/><circle cx="39" cy="15" r="2"/></svg></div><h3 data-i18n="transform-title">Coordinate Transformation Calculator</h3><p data-i18n="transform-card-description">Fit and animate a 2D Helmert transformation.</p><div class="card-footer"><a href="#transformation-tool"><span data-i18n="open-calculator">Open calculator</span><span aria-hidden="true">→</span></a><span class="card-footer-mark">GEO / 03</span></div></article>
+          <article class="calculator-card calculator-link-card"><div class="card-topline"><span class="card-number">04 / <span data-i18n="trigonometry-short">TRIGONOMETRY</span></span><span class="card-arrow" aria-hidden="true">↗</span></div><div class="card-icon icon-trig" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M10 36h28M12 36V12l24 24H12Z"/><path d="M18 36a6 6 0 0 1 6-6M29 36l-8-8M12 17h4"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div><h3 data-i18n="trig-title">Trigonometric Calculator</h3><p data-i18n="trig-card-description">Compare degree and grad values around a unit circle.</p><div class="card-footer"><a href="#trigonometric-tool"><span data-i18n="open-calculator">Open calculator</span><span aria-hidden="true">→</span></a><span class="card-footer-mark">GEO / 04</span></div></article>
+        </div>
+        <article class="formula-reference-panel" aria-labelledby="formula-reference-title">
+          <div class="formula-reference-heading">
+            <div>
+              <p class="eyebrow" data-i18n="formula-reference-eyebrow">GEO / 05 · FORMULA REFERENCE</p>
+              <h3 id="formula-reference-title" data-i18n="formula-reference-title">Mathematics and Formula Reference</h3>
+            </div>
+            <a class="button button-secondary formula-reference-download" href="./Data/formulas.xlsx" download="formulas.xlsx" data-i18n-aria="aria-formula-download">
+              <span data-i18n="formula-reference-download">Download Excel workbook</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <p class="formula-reference-summary" data-i18n="formula-reference-summary">The six-sheet workbook covers two surveying problems, matrix multiplication, a 2D Helmert transformation, and degree/gon trigonometry. Excel uses exactly two common points for Helmert; GeoCalc supports two or more and uses least squares.</p>
+          <p class="formula-reference-purpose" data-i18n="formula-reference-purpose">Prepared for independent review of the mathematical formulas and for checking calculator results. The workbook is a standalone reference and does not run GeoCalc.</p>
+          <ul class="formula-reference-topics">
+            <li data-i18n="formula-reference-readme">Read Me · workbook instructions and axes (Excel X = website N/northing; Excel Y = website E/easting).</li>
+            <li data-i18n="formula-reference-direct">Fundamental 1 · forward coordinates from distance and azimuth.</li>
+            <li data-i18n="formula-reference-inverse">Fundamental 2 · distance and azimuth from two points.</li>
+            <li data-i18n="formula-reference-matrix">Matrix · configurable product for dimensions from 1 to 5.</li>
+            <li data-i18n="formula-reference-helmert">Transformation · Excel uses exactly two common points; GeoCalc supports two or more with least squares.</li>
+            <li data-i18n="formula-reference-trig">Trigonometry · four angles, degrees, gon, and tangent checks.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="tools-workspace container" aria-label="Calculator workspace" data-i18n-aria="aria-workspace">
+      <article class="tool-panel" id="surveying-tool" aria-labelledby="surveying-title">
+        <div class="tool-heading"><div><p class="eyebrow">GEO / 01 · <span data-i18n="survey-short">FIELD CALCULATIONS</span></p><h2 id="surveying-title" data-i18n="survey-title">Fundamental Surveying Calculator</h2></div><span class="tool-index">01</span></div>
+        <div class="survey-tab-list" role="tablist" aria-label="Fundamental problem calculators" data-i18n-aria="aria-survey-tabs">
+          <button class="survey-tab-button is-active" id="survey-first-tab" type="button" role="tab" aria-selected="true" aria-controls="survey-first-panel" tabindex="0" data-survey-tab="first" data-i18n="survey-first-tab">First Fundamental Problem</button>
+          <button class="survey-tab-button" id="survey-second-tab" type="button" role="tab" aria-selected="false" aria-controls="survey-second-panel" tabindex="-1" data-survey-tab="second" data-i18n="survey-second-tab">Second Fundamental Problem</button>
+        </div>
+
+        <section class="survey-tab-panel" id="survey-first-panel" role="tabpanel" aria-labelledby="survey-first-tab">
+          <div class="tool-layout">
+            <form id="survey-first-form" class="calculator-form" novalidate>
+              <div class="form-grid form-grid-two"><label class="field-label"><span data-i18n="angle-unit">Angle unit</span><select class="form-control" id="survey-first-unit" name="angleUnit"><option value="degree" data-i18n="degree">Degree</option><option value="grad" data-i18n="grad">Grad</option></select></label></div>
+              <h3 class="subform-title" data-i18n="known-point-inputs">Known point, distance, and azimuth</h3>
+              <div class="form-grid form-grid-two"><label class="field-label"><span data-i18n="start-easting">Start Easting (E0)</span><input class="form-control" name="e0" type="number" step="any" value="500000"></label><label class="field-label"><span data-i18n="start-northing">Start Northing (N0)</span><input class="form-control" name="n0" type="number" step="any" value="4500000"></label><label class="field-label"><span data-i18n="horizontal-distance">Horizontal distance (s)</span><input class="form-control" name="distance" type="number" min="0" step="any" value="125.5"></label><label class="field-label"><span data-i18n="azimuth-clockwise">Azimuth (clockwise from north)</span><input class="form-control" name="azimuth" type="number" step="any" value="35"></label></div>
+              <div class="form-actions"><button class="button button-primary" type="submit"><span data-i18n="calculate">Calculate</span><span aria-hidden="true">→</span></button><button class="button button-secondary" type="reset" data-i18n="reset">Reset</button><button class="button button-quiet" type="button" data-sample="survey-first" data-i18n="load-sample">Load sample</button></div><p class="form-message" id="survey-first-message" aria-live="polite"></p>
+              <div class="formula-box"><span class="formula-label" data-i18n="formula-label">FORMULA</span><p>ΔE = s sin α<br>ΔN = s cos α<br>E₂ = E₀ + ΔE<br>N₂ = N₀ + ΔN</p><small data-i18n="survey-formula-note">Azimuth is measured clockwise from north.</small></div>
+            </form>
+            <section class="result-panel" aria-labelledby="survey-first-result-title"><div class="result-heading"><span class="result-kicker" data-i18n="output">OUTPUT</span><h3 id="survey-first-result-title" data-i18n="calculation-result">Calculation result</h3></div><div id="survey-first-result" class="result-content" aria-live="polite"><p class="empty-result" data-i18n="survey-empty">Enter values and calculate to see the result.</p></div></section>
+          </div>
+          <section class="survey-visualization" aria-labelledby="survey-first-plot-title"><div class="visualization-heading"><div><span class="result-kicker" data-i18n="geometry-view">GEOMETRY VIEW</span><h3 id="survey-first-plot-title" data-i18n="survey-plot-title">Coordinate plane and azimuth</h3></div><span class="survey-plot-status" id="survey-first-plot-status" data-i18n="waiting-calculation">Waiting for calculation</span></div><div class="survey-plot-legend"><span><i class="survey-legend-a"></i><b data-i18n="point-a">Point A</b></span><span><i class="survey-legend-b"></i><b data-i18n="point-b">Point B</b></span><span><i class="survey-legend-components"></i><b data-i18n="components">ΔE / ΔN</b></span></div><div class="survey-svg-wrap"><svg id="survey-first-svg" viewBox="0 0 720 390" role="img" aria-label="Surveying coordinate plot with north-referenced clockwise azimuth" data-i18n-aria="aria-survey-plot"><text x="360" y="190" text-anchor="middle">Calculate to plot points A and B.</text></svg></div><div class="survey-animation-controls"><button class="control-button" id="survey-first-play" type="button" disabled data-i18n="play-animation">Play animation</button><button class="control-button" id="survey-first-pause" type="button" disabled data-i18n="pause">Pause</button><button class="control-button" id="survey-first-replay" type="button" disabled data-i18n="replay">Replay</button><span data-i18n="azimuth-convention">Azimuth starts at north and increases clockwise.</span></div></section>
+        </section>
+
+        <section class="survey-tab-panel" id="survey-second-panel" role="tabpanel" aria-labelledby="survey-second-tab" hidden>
+          <div class="tool-layout">
+            <form id="survey-second-form" class="calculator-form" novalidate>
+              <div class="form-grid form-grid-two"><label class="field-label"><span data-i18n="angle-unit">Angle unit</span><select class="form-control" id="survey-second-unit" name="angleUnit"><option value="degree" data-i18n="degree">Degree</option><option value="grad" data-i18n="grad">Grad</option></select></label></div>
+              <h3 class="subform-title" data-i18n="two-point-inputs">Coordinates of the two points</h3>
+              <div class="form-grid form-grid-two"><label class="field-label"><span data-i18n="point1-easting">Point 1 Easting (E1)</span><input class="form-control" name="e1" type="number" step="any" value="500000"></label><label class="field-label"><span data-i18n="point1-northing">Point 1 Northing (N1)</span><input class="form-control" name="n1" type="number" step="any" value="4500000"></label><label class="field-label"><span data-i18n="point2-easting">Point 2 Easting (E2)</span><input class="form-control" name="e2" type="number" step="any" value="500071.9878"></label><label class="field-label"><span data-i18n="point2-northing">Point 2 Northing (N2)</span><input class="form-control" name="n2" type="number" step="any" value="4500102.7845"></label></div>
+              <div class="form-actions"><button class="button button-primary" type="submit"><span data-i18n="calculate">Calculate</span><span aria-hidden="true">→</span></button><button class="button button-secondary" type="reset" data-i18n="reset">Reset</button><button class="button button-quiet" type="button" data-sample="survey-second" data-i18n="load-sample">Load sample</button></div><p class="form-message" id="survey-second-message" aria-live="polite"></p>
+              <div class="formula-box"><span class="formula-label" data-i18n="formula-label">FORMULA</span><p>ΔE = E₂ − E₁<br>ΔN = N₂ − N₁<br>s = √(ΔE² + ΔN²)<br>α = atan2(ΔE, ΔN)</p><small data-i18n="survey-inverse-formula-note">Azimuth is normalized to one full circle and measured clockwise from north.</small></div>
+            </form>
+            <section class="result-panel" aria-labelledby="survey-second-result-title"><div class="result-heading"><span class="result-kicker" data-i18n="output">OUTPUT</span><h3 id="survey-second-result-title" data-i18n="calculation-result">Calculation result</h3></div><div id="survey-second-result" class="result-content" aria-live="polite"><p class="empty-result" data-i18n="survey-empty">Enter values and calculate to see the result.</p></div></section>
+          </div>
+          <section class="survey-visualization" aria-labelledby="survey-second-plot-title"><div class="visualization-heading"><div><span class="result-kicker" data-i18n="geometry-view">GEOMETRY VIEW</span><h3 id="survey-second-plot-title" data-i18n="survey-plot-title">Coordinate plane and azimuth</h3></div><span class="survey-plot-status" id="survey-second-plot-status" data-i18n="waiting-calculation">Waiting for calculation</span></div><div class="survey-plot-legend"><span><i class="survey-legend-a"></i><b data-i18n="point-a">Point A</b></span><span><i class="survey-legend-b"></i><b data-i18n="point-b">Point B</b></span><span><i class="survey-legend-components"></i><b data-i18n="components">ΔE / ΔN</b></span></div><div class="survey-svg-wrap"><svg id="survey-second-svg" viewBox="0 0 720 390" role="img" aria-label="Surveying coordinate plot with north-referenced clockwise azimuth" data-i18n-aria="aria-survey-plot"><text x="360" y="190" text-anchor="middle">Calculate to plot points A and B.</text></svg></div><div class="survey-animation-controls"><button class="control-button" id="survey-second-play" type="button" disabled data-i18n="play-animation">Play animation</button><button class="control-button" id="survey-second-pause" type="button" disabled data-i18n="pause">Pause</button><button class="control-button" id="survey-second-replay" type="button" disabled data-i18n="replay">Replay</button><span data-i18n="azimuth-convention">Azimuth starts at north and increases clockwise.</span></div></section>
+        </section>
+      </article>
+
+      <article class="tool-panel" id="matrix-tool" aria-labelledby="matrix-title">
+        <div class="tool-heading"><div><p class="eyebrow">GEO / 02 · <span data-i18n="matrix-short">LINEAR ALGEBRA</span></p><h2 id="matrix-title" data-i18n="matrix-title">Matrix Calculator</h2></div><span class="tool-index">02</span></div>
+        <form id="matrix-form" class="calculator-form" novalidate>
+          <div class="matrix-controls"><fieldset class="matrix-size-control"><legend data-i18n="matrix-a-size">Matrix A size</legend><label class="field-label"><span data-i18n="rows">Rows</span><select class="form-control" id="matrix-a-rows"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label><label class="field-label"><span data-i18n="columns">Columns</span><select class="form-control" id="matrix-a-cols"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label></fieldset><span class="matrix-operation" aria-hidden="true">×</span><fieldset class="matrix-size-control"><legend data-i18n="matrix-b-size">Matrix B size</legend><label class="field-label"><span data-i18n="rows">Rows</span><select class="form-control" id="matrix-b-rows"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label><label class="field-label"><span data-i18n="columns">Columns</span><select class="form-control" id="matrix-b-cols"><option>1</option><option>2</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label></fieldset></div>
+          <div class="matrix-inputs"><div class="matrix-entry"><h3 data-i18n="matrix-a">Matrix A</h3><div class="matrix-grid" id="matrix-a-grid" aria-label="Matrix A values" data-i18n-aria="aria-matrix-a"></div></div><span class="matrix-operation matrix-operation-large" aria-hidden="true">×</span><div class="matrix-entry"><h3 data-i18n="matrix-b">Matrix B</h3><div class="matrix-grid" id="matrix-b-grid" aria-label="Matrix B values" data-i18n-aria="aria-matrix-b"></div></div></div>
+          <div class="matrix-submit-row"><div class="form-actions"><button class="button button-primary" type="submit"><span data-i18n="calculate">Calculate</span><span aria-hidden="true">→</span></button><button class="button button-secondary" type="reset" data-i18n="reset">Reset</button><button class="button button-quiet" type="button" data-sample="matrix" data-i18n="load-sample">Load sample</button></div><p class="form-message" id="matrix-message" aria-live="polite"></p></div>
+          <div class="formula-box"><span class="formula-label" data-i18n="formula-label">FORMULA</span><p>Cᵢⱼ = Σ Aᵢₖ Bₖⱼ, for k = 1 ... n</p><small data-i18n="matrix-formula-note">Matrix A columns must equal Matrix B rows. Each result cell is the dot product of a row and a column.</small></div>
+        </form>
+        <section class="matrix-result result-panel" aria-labelledby="matrix-result-title"><div class="result-heading"><span class="result-kicker" data-i18n="step-by-step">STEP BY STEP</span><h3 id="matrix-result-title" data-i18n="product-matrix">Product matrix</h3></div><div id="matrix-result" class="result-content" aria-live="polite"><p class="empty-result" data-i18n="matrix-empty">Set matrix sizes, enter values, and calculate their product.</p></div><div class="matrix-step-detail" id="matrix-step-detail" aria-live="polite"><span class="matrix-step-count" id="matrix-step-count" data-i18n="matrix-ready">Ready for a matrix product.</span><p id="matrix-step-equation" data-i18n="matrix-step-hint">Each cell will show its row-by-column calculation here.</p></div><div class="matrix-animation-controls" aria-label="Matrix animation controls" data-i18n-aria="aria-matrix-controls"><button class="control-button control-play" id="matrix-play" type="button" disabled data-i18n="play">Play</button><button class="control-button" id="matrix-pause" type="button" disabled data-i18n="pause">Pause</button><button class="control-button" id="matrix-replay" type="button" disabled data-i18n="replay">Replay</button><button class="control-button" id="matrix-previous" type="button" disabled data-i18n="previous-step">Previous step</button><button class="control-button" id="matrix-next" type="button" disabled data-i18n="next-step">Next step</button><label class="matrix-speed-label"><span data-i18n="animation-speed">Animation speed</span><span id="matrix-speed-value">1×</span><input id="matrix-speed" type="range" min="0.5" max="2" step="0.25" value="1" disabled></label></div></section>
+      </article>
+
+      <article class="tool-panel" id="transformation-tool" aria-labelledby="transformation-title">
+        <div class="tool-heading"><div><p class="eyebrow">GEO / 03 · <span data-i18n="reference-systems">REFERENCE SYSTEMS</span></p><h2 id="transformation-title" data-i18n="transform-title">Coordinate Transformation Calculator</h2></div><span class="tool-index">03</span></div>
+        <div class="transform-workspace">
+          <div class="transform-input-column">
+            <form id="transformation-form" class="calculator-form" novalidate>
+              <div class="form-section-heading"><div><span class="system-dot source-dot"></span><h3 data-i18n="shared-reference-points">Shared reference points</h3></div><button class="text-button" type="button" id="add-reference" data-i18n="add-point">+ Add point</button></div>
+              <p class="field-help" data-i18n="reference-help">Enter matching coordinates for both systems. At least two distinct points are required.</p>
+              <div id="reference-points" class="reference-points"></div>
+              <div class="form-section-heading new-point-heading"><div><span class="system-dot new-dot"></span><h3 data-i18n="point-to-transform">Point to transform</h3></div></div>
+              <div class="form-grid form-grid-two new-point-grid"><label class="field-label"><span data-i18n="point-name">Point name</span><input class="form-control" id="new-point-name" value="P" maxlength="12"></label><span class="field-label field-label-spacer" data-i18n="source-system">Source system</span><label class="field-label"><span data-i18n="source-x">Source X</span><input class="form-control" id="new-point-x" type="number" step="any" value="105"></label><label class="field-label"><span data-i18n="source-y">Source Y</span><input class="form-control" id="new-point-y" type="number" step="any" value="205"></label></div>
+              <div class="form-actions"><button class="button button-primary" type="submit"><span data-i18n="calculate-transformation">Calculate transformation</span><span aria-hidden="true">→</span></button><button class="button button-secondary" type="reset" data-i18n="reset">Reset</button><button class="button button-quiet" type="button" data-sample="transformation" data-i18n="load-sample">Load sample</button></div><p class="form-message" id="transformation-message" aria-live="polite"></p>
+              <div class="formula-box"><span class="formula-label" data-i18n="helmert-formula">2D HELMERT FORMULA</span><p>X′ = aX − bY + tₓ / Y′ = bX + aY + tᵧ</p><small data-i18n="helmert-formula-note">a = s cos θ, b = s sin θ. Parameters are estimated by least squares from all shared points.</small></div>
+            </form>
+            <section class="result-panel transform-results" aria-labelledby="transform-result-title"><div class="result-heading"><span class="result-kicker" data-i18n="transform-parameters">TRANSFORMATION PARAMETERS</span><h3 id="transform-result-title" data-i18n="calculated-result">Calculated result</h3></div><div id="transformation-result" class="result-content" aria-live="polite"><p class="empty-result" data-i18n="transform-empty">Calculate a transformation to see its parameters and converted point.</p></div></section>
+          </div>
+          <section class="simulation-panel" aria-labelledby="simulation-title">
+            <div class="simulation-heading"><div><span class="result-kicker" data-i18n="live-transformation">LIVE TRANSFORMATION</span><h3 id="simulation-title" data-i18n="coordinate-plane">Coordinate plane</h3></div><span class="simulation-status" id="simulation-status" data-i18n="waiting-calculation">Waiting for calculation</span></div>
+            <div class="plot-legend"><span><i class="legend-source"></i><span data-i18n="source-system">Source system</span></span><span><i class="legend-target"></i><span data-i18n="target-system">Target system</span></span><span><i class="legend-new"></i><span data-i18n="new-point">New point</span></span></div>
+            <div class="plot-wrap"><svg id="transform-svg" viewBox="0 0 800 480" role="img" aria-label="Coordinate transformation plot" data-i18n-aria="aria-transform-plot"><text x="400" y="240" text-anchor="middle">The coordinate plot will appear after calculation.</text></svg></div>
+            <div class="stage-readout" id="transform-stage-info" aria-live="polite"><span class="stage-chip" data-i18n="ready">READY</span><div><b data-i18n="enter-shared-points">Enter shared points</b><small data-i18n="auto-plot-scale">The plot scale will fit your coordinate values automatically.</small></div></div>
+            <div class="animation-controls" aria-label="Transformation animation controls" data-i18n-aria="aria-transform-controls"><div class="animation-buttons"><button class="control-button control-play" type="button" id="animation-play" disabled data-i18n="play-animation">Play animation</button><button class="control-button" type="button" id="animation-pause" disabled data-i18n="pause">Pause</button><button class="control-button" type="button" id="animation-replay" disabled data-i18n="replay">Replay</button><button class="control-button" type="button" id="animation-reset" disabled data-i18n="reset">Reset</button><button class="control-button control-step" type="button" id="animation-step" disabled><span data-i18n="step-by-step">Step by step</span><span aria-hidden="true">→</span></button></div>
+              <div class="animation-settings"><label class="speed-control"><span data-i18n="animation-speed">Animation speed</span><span id="animation-speed-value">1×</span><input id="animation-speed" type="range" min="0.5" max="2" step="0.25" value="1" disabled></label><div class="zoom-controls"><span data-i18n="zoom">Zoom</span><button class="control-button zoom-button" id="zoom-out" type="button" aria-label="Zoom out" data-i18n-aria="aria-zoom-out" disabled>−</button><button class="control-button zoom-button" id="zoom-in" type="button" aria-label="Zoom in" data-i18n-aria="aria-zoom-in" disabled>+</button></div></div>
+            </div>
+            <div class="simulation-formulas"><div class="simulation-formula" data-stage="0"><span data-i18n="stage-scaling">01 · SCALING</span><p>P₁ = Cₛ + s(P₀ − Cₛ)</p><b><span data-i18n="scale-label">Scale</span>: <i id="stage-scale-value">—</i></b></div><div class="simulation-formula" data-stage="1"><span data-i18n="stage-rotation">02 · ROTATION</span><p>P₂ = Cₛ + sR(θ)(P₀ − Cₛ)</p><b><span data-i18n="rotation-label">Rotation</span>: <i id="stage-rotation-value">—</i></b></div><div class="simulation-formula" data-stage="2"><span data-i18n="stage-translation">03 · TRANSLATION</span><p>P₃ = Cₜ + sR(θ)(P₀ − Cₛ)</p><b><span data-i18n="helmert-offset">Helmert offset</span>: <i id="stage-translation-value">—</i></b></div></div>
+            <p class="simulation-note" data-i18n="pivot-note">For a clear animation, scale and rotation are applied around the source centroid, then the result is shifted to the target centroid. This equivalent pivoted form ends at the same coordinates as the Helmert equations.</p>
+          </section>
+        </div>
+      </article>
+
+      <article class="tool-panel" id="trigonometric-tool" aria-labelledby="trigonometric-title">
+        <div class="tool-heading"><div><p class="eyebrow">GEO / 04 · <span data-i18n="angles-functions">ANGLES AND FUNCTIONS</span></p><h2 id="trigonometric-title" data-i18n="trig-title">Trigonometric Calculator</h2></div><span class="tool-index">04</span></div>
+        <form id="trigonometric-form" class="calculator-form" novalidate>
+          <div class="trig-controls"><p class="field-help" data-i18n="trig-help">Enter four angles and compare their trigonometric values in both units.</p><label class="field-label trig-unit-label"><span data-i18n="input-unit">Input unit</span><select class="form-control" id="trig-input-unit"><option value="degree" data-i18n="degree">Degree</option><option value="grad" data-i18n="grad">Grad</option></select></label></div>
+          <div class="form-grid trig-angle-grid"><label class="field-label"><span data-i18n="angle-one">Angle 1</span><input class="form-control trig-angle" type="number" step="any" value="30"></label><label class="field-label"><span data-i18n="angle-two">Angle 2</span><input class="form-control trig-angle" type="number" step="any" value="45"></label><label class="field-label"><span data-i18n="angle-three">Angle 3</span><input class="form-control trig-angle" type="number" step="any" value="60"></label><label class="field-label"><span data-i18n="angle-four">Angle 4</span><input class="form-control trig-angle" type="number" step="any" value="90"></label></div>
+          <div class="form-actions"><button class="button button-primary" type="submit"><span data-i18n="calculate">Calculate</span><span aria-hidden="true">→</span></button><button class="button button-secondary" type="reset" data-i18n="reset">Reset</button><button class="button button-quiet" type="button" data-sample="trigonometry" data-i18n="load-sample">Load sample</button></div><p class="form-message" id="trigonometric-message" aria-live="polite"></p>
+          <div class="formula-box"><span class="formula-label" data-i18n="unit-conversion">UNIT CONVERSION</span><p>grad = deg × 10/9 / deg = grad × 0.9</p><small data-i18n="trig-formula-note">Sine, cosine, and tangent are evaluated in both units. Tangent is undefined at 90° + k × 180° (where cosine is zero).</small></div>
+        </form>
+        <section class="unit-circle-panel" aria-labelledby="unit-circle-title"><div class="visualization-heading"><div><span class="result-kicker" data-i18n="interactive-geometry">INTERACTIVE GEOMETRY</span><h3 id="unit-circle-title" data-i18n="unit-circle-title">Unit circle</h3></div><label class="circle-angle-select"><span data-i18n="choose-angle">Choose angle</span><select class="form-control" id="trig-angle-choice"><option value="0" data-i18n="angle-one">Angle 1</option><option value="1" data-i18n="angle-two">Angle 2</option><option value="2" data-i18n="angle-three">Angle 3</option><option value="3" data-i18n="angle-four">Angle 4</option></select></label></div><div class="unit-circle-layout"><div class="unit-circle-svg-wrap"><svg id="unit-circle-svg" viewBox="0 0 520 340" role="img" aria-label="Animated unit circle showing sine, cosine, and tangent" data-i18n-aria="aria-unit-circle"><circle cx="210" cy="170" r="112" class="unit-circle-outline"/><path d="M65 170H360M210 310V30" class="unit-circle-axis"/><text x="366" y="174" class="unit-circle-axis-label">x</text><text x="214" y="25" class="unit-circle-axis-label">y</text></svg></div><div class="unit-circle-values" id="unit-circle-values" aria-live="polite"><div class="circle-value circle-value-angle"><span data-i18n="selected-angle">Selected angle</span><b id="circle-angle-value">30°</b></div><div class="circle-value circle-value-cos"><span>cos θ</span><b id="circle-cos-value">0.866025</b></div><div class="circle-value circle-value-sin"><span>sin θ</span><b id="circle-sin-value">0.500000</b></div><div class="circle-value circle-value-tan"><span>tan θ</span><b id="circle-tan-value">0.577350</b></div></div></div><div class="circle-controls"><button class="control-button control-play" id="circle-play" type="button" data-i18n="play-rotation">Play rotation</button><button class="control-button" id="circle-pause" type="button" data-i18n="pause">Pause</button><button class="control-button" id="circle-replay" type="button" data-i18n="replay">Replay</button><label class="circle-speed"><span data-i18n="animation-speed">Animation speed</span><span id="circle-speed-value">1×</span><input id="circle-speed" type="range" min="0.5" max="2" step="0.25" value="1"></label></div></section>
+        <section class="result-panel trig-result-panel" aria-labelledby="trig-result-title"><div class="result-heading"><span class="result-kicker" data-i18n="comparison-table">COMPARISON TABLE</span><h3 id="trig-result-title" data-i18n="trig-values">Trigonometric values</h3></div><div class="table-scroll" id="trigonometric-result" aria-live="polite"><p class="empty-result" data-i18n="trig-empty">Calculate to compare four angles in degrees and grads.</p></div></section>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-content"><a class="brand footer-brand" href="#home"><img class="brand-mark brand-logo" src="./images/geocalc-mark.svg" alt=""><span class="brand-name">Geo<span>Calc</span></span></a><p data-i18n="footer-note">Made for learning geomatics engineering.</p><a class="back-to-top" href="#home"><span data-i18n="back-to-top">Back to top</span> ↑</a></div></footer>
+</body>
+</html>
